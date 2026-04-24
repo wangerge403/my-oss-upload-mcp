@@ -4,6 +4,10 @@
 
 零依赖，原生实现 MCP 协议，Node.js 16+ 即可运行。
 
+## Demo
+
+![demo](./demo/demo.png)
+
 ## 适用场景
 
 可配合蓝湖 mcp, figma mcp 下载切图，实现流程化切图上传文件到 OSS → 返回 CDN 链接

@@ -1,10 +1,12 @@
 # my-oss-upload-mcp
 
-一个轻量的阿里云 OSS 图片、设计切图 上传MCP Server。
+一个轻量的阿里云 OSS 文件、图片、设计切图 上传MCP Server。
 
 零依赖，原生实现 MCP 协议，Node.js 16+ 即可运行。
 
 ## 适用场景
+
+可配合蓝湖 mcp, figma mcp 下载切图，实现流程化切图上传文件到 OSS → 返回 CDN 链接
 
 你的后台管理系统使用阿里云 OSS STS 临时凭证直传文件，上传后调用后台接口注册文件信息。本工具自动完成以下流程：
 
@@ -37,7 +39,7 @@
       "command": "node",
       "args": ["/path/to/my-oss-upload-mcp/server.js"],
       "env": {
-        "ADMIN_COOKIE": "你的后台登录 cookie",
+        "ADMIN_COOKIE": "你的后台登录 cookie/Token",
         "ADMIN_PAGE_URL": "https://your-domain.com/admin/attach/",
         "REGISTER_URL": "https://your-domain.com/admin/attach/edit",
         "CDN_PREFIX": "https://cdn.your-domain.com/",
@@ -64,22 +66,18 @@
 | `OSS_BUCKET` | ✅ | OSS Bucket 名称 |
 | `OSS_PATH_PREFIX` | ❌ | 文件路径前缀，默认 `attach` |
 
-### 3. 获取 Cookie
+### 3. 获取 Cookie/Token
 
-1. 在浏览器中登录你的后台管理系统
-2. 打开 DevTools → Application → Cookies
-3. 复制该域名下的完整 cookie 字符串
-4. 填入 `ADMIN_COOKIE` 环境变量
+1. 填入 `ADMIN_COOKIE` 环境变量
 
 ## STS 凭证解析
-
-本工具会自动从后台页面 HTML 中解析以下全局变量作为 OSS 上传凭证：
+OSS 上传凭证：
 
 - `AccessKeyId`
 - `AccessKeySecret`
 - `SecurityToken`
 
-这适用于后端将 STS 临时凭证渲染到页面模板中的场景。如果你的后台是通过接口返回凭证的，需要修改 `getCredentials()` 方法。
+如果你的后台是通过接口返回凭证的，需要修改 `getCredentials()` 方法。
 
 ## 工作原理
 

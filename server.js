@@ -4,11 +4,7 @@
  * my-oss-upload-mcp Server
  *
  * 一个轻量的阿里云 OSS 图片上传 MCP Server
- * 原生实现 MCP 协议（JSON-RPC over stdin/stdout），零依赖，Node 16+ 可用
- *
- * 适用场景：
- *   后台管理系统通过 STS 临时凭证直传阿里云 OSS，上传后调用后台接口注册文件信息。
- *   本工具自动从后台页面解析 STS 凭证，完成上传和注册，返回 CDN 链接。
+ * 原生实现 MCP 协议（JSON-RPC over stdin/stdout），零依赖
  *
  * 提供工具：
  *   - upload_image: 上传单个本地图片，返回 CDN 链接
@@ -31,7 +27,7 @@ const https = require('https');
 const http = require('http');
 const crypto = require('crypto');
 
-// ============ 从环境变量读取配置 ============
+// 从环境变量读取配置
 const COOKIE = process.env.ADMIN_COOKIE || '';
 const ADMIN_URL = process.env.ADMIN_PAGE_URL || '';
 const EDIT_URL = process.env.REGISTER_URL || '';
@@ -106,7 +102,7 @@ function parseCredentials(html) {
   const result = {};
   for (const [key, regex] of Object.entries(patterns)) {
     const match = html.match(regex);
-    if (!match) throw new Error(`无法解析 ${key}，cookie 可能已过期，请重新登录后台并更新 ADMIN_COOKIE`);
+    if (!match) throw new Error(`无法解析 ${key}，cookie 可能已过期`);
     result[key] = match[1];
   }
   return result;
